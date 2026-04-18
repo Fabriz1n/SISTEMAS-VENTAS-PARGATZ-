@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Profesional de Ventas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Panel profesional de ventas</h1>
+        <p>Sistema local para una sola máquina con exportación a Excel.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnExportarPersonas" class="btn btn-outline">Exportar personas</button>
+        <button id="btnExportarVentas" class="btn btn-outline">Exportar ventas</button>
+        <button id="btnExportarResumen" class="btn btn-outline">Exportar resumen</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-content">
+            <span class="stat-label">Personas registradas</span>
+            <strong id="totalPersonas" class="stat-value">0 / 50</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">🛒</div>
+          <div class="stat-content">
+            <span class="stat-label">Ventas registradas</span>
+            <strong id="totalVentas" class="stat-value">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-content">
+            <span class="stat-label">Total vendido</span>
+            <strong id="totalMonto" class="stat-value">Bs 0.00</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="tabs-section">
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="personas">Personas</button>
+          <button class="tab-btn" data-tab="ventas">Ventas</button>
+          <button class="tab-btn" data-tab="ranking">Ranking</button>
+        </div>
+
+        <div class="tab-panels">
+          <section id="tab-personas" class="tab-panel active">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2>Gestión de personas</h2>
+                </div>
+
+                <div class="panel-actions">
+                  <div class="search-box">
+                    <input type="text" id="buscarPersona" placeholder="Buscar persona..." />
+                  </div>
+                  <button id="btnNuevaPersona" class="btn btn-primary">Nueva persona</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Teléfono</th>
+                      <th>Correo</th>
+                      <th class="text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaPersonasBody">
+                    <tr>
+                      <td colspan="4" class="empty-state">No hay personas registradas.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="tab-ventas" class="tab-panel">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h2>Gestión de ventas</h2>
+                </div>
+
+                <div class="panel-actions panel-actions-wrap">
+                  <div class="search-box">
+                    <input type="text" id="buscarVenta" placeholder="Buscar venta..." />
+                  </div>
+
+                  <select id="filtroPersonaVenta">
+                    <option value="all">Todas las personas</option>
+                  </select>
+
+                  <button id="btnNuevaVenta" class="btn btn-primary">Nueva venta</button>
+                </div>
+              </div>
+
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Persona</th>
+                      <th>Descripción</th>
+                      <th>Monto</th>
+                      <th>Fecha</th>
+                      <th class="text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaVentasBody">
+                    <tr>
+                      <td colspan="5" class="empty-state">No hay ventas registradas.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="tab-ranking" class="tab-panel">
+            <div class="panel-card">
+              <div class="panel-header simple-header">
+                <h2>Ranking de ventas por persona</h2>
+              </div>
+
+              <div id="rankingContainer" class="ranking-list">
+                <div class="empty-ranking">Aún no hay información para mostrar.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalPersona" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="tituloModalPersona">Registrar persona</h3>
+        <button class="modal-close" data-close="modalPersona">×</button>
+      </div>
+
+      <form id="formPersona" class="form-grid">
+        <input type="hidden" id="personaId" />
+
+        <div class="form-group full-width">
+          <label for="nombrePersona">Nombre</label>
+          <input type="text" id="nombrePersona" required />
+        </div>
+
+        <div class="form-group">
+          <label for="telefonoPersona">Teléfono</label>
+          <input type="text" id="telefonoPersona" />
+        </div>
+
+        <div class="form-group">
+          <label for="correoPersona">Correo</label>
+          <input type="email" id="correoPersona" />
+        </div>
+
+        <div class="form-footer full-width">
+          <button type="submit" class="btn btn-primary btn-full">Guardar persona</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalVenta" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="tituloModalVenta">Registrar venta</h3>
+        <button class="modal-close" data-close="modalVenta">×</button>
+      </div>
+
+      <form id="formVenta" class="form-grid">
+        <input type="hidden" id="ventaId" />
+
+        <div class="form-group full-width">
+          <label for="ventaPersona">Persona</label>
+          <select id="ventaPersona" required>
+            <option value="">Selecciona una persona</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="descripcionVenta">Descripción</label>
+          <input type="text" id="descripcionVenta" required />
+        </div>
+
+        <div class="form-group">
+          <label for="montoVenta">Monto</label>
+          <input type="number" id="montoVenta" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fechaVenta">Fecha</label>
+          <input type="date" id="fechaVenta" required />
+        </div>
+
+        <div class="form-footer full-width">
+          <button type="submit" class="btn btn-primary btn-full">Guardar venta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
